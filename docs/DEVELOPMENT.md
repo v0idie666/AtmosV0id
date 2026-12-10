@@ -1,4 +1,4 @@
-# AtmosV0id v0.4.0 — Development preview
+# AtmosV0id v0.4.1 — Development preview
 
 ## Run
 Open index.html via a local HTTP server (for example, python -m http.server 8080) or deploy via GitHub Pages. Internet access is required for the MapLibre CDN, OpenFreeMap tiles and Open-Meteo API. No credentials or build step are required.
@@ -12,6 +12,8 @@ Open index.html via a local HTTP server (for example, python -m http.server 8080
 - Model valid time and errors displayed; previous grid data retained if a refresh fails.
 - OpenFreeMap Liberty geographic basemap; attribution provided through MapLibre.
 - Current model plus up to 24 upcoming hourly forecast frames, scrubbing and playback; point inspection remains current-model only.
+
+- Submit-based location search via Open-Meteo Geocoding (GeoNames); quieter map labels and local browser-time forecast display. The selected point is refreshed with the grid. Browser validation pending.
 
 ## Known limits
 - This is a development preview, not a verified production release. Browser and endpoint testing still required.
