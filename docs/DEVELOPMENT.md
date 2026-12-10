@@ -1,4 +1,4 @@
-# AtmosV0id v0.5.0 — Development preview
+# AtmosV0id v0.5.1 — Development preview
 
 ## Run
 Open index.html via a local HTTP server (for example, python -m http.server 8080) or deploy via GitHub Pages. Internet access is required for the MapLibre CDN, OpenFreeMap tiles and Open-Meteo API. No credentials or build step are required.
@@ -18,6 +18,8 @@ Open index.html via a local HTTP server (for example, python -m http.server 8080
 - Model precipitation uses local bilinear interpolation across grid cells, a revised 0.1–50+ mm/h palette and minimum-intensity control; missing cell corners are left transparent.
 - Experimental RainViewer observed radar: independent timestamp selection, latest-frame refresh every five minutes while visible and following the latest frame, opacity and optional coverage mask. Maximum source zoom 7, provider palette 2; historical frames only. Attribution links included. Personal/educational development use; verify terms before wider rollout.
 
+- Weather basemap is now the default: custom geographic colours, subdued land cover, simplified place labels, administrative boundaries, and hidden roads/buildings. Optional hillshading uses Mapzen/AWS Terrarium elevation tiles. Street mode restores the previous basemap properties without reloading weather sources. Terrain tile access and appearance require browser validation.
+
 ## Known limits
 - This is a development preview, not a verified production release. Browser and endpoint testing still required.
 - OpenFreeMap public tiles have no SLA; verify rendering and attribution in the browser.
@@ -34,3 +36,5 @@ Validate browser operation and South African data access. Add a provider abstrac
 Sources: https://open-meteo.com/en/docs and https://maplibre.org/maplibre-gl-js/docs/ and https://openfreemap.org/ and https://view.eumetsat.int/productviewer/productDetails/mtg_fd%3Air105_hrfi?v=default
 
 Radar docs: https://www.rainviewer.com/api/weather-maps-api.html and https://www.rainviewer.com/api/transition-faq.html
+
+Terrain attribution: https://github.com/tilezen/joerd/blob/master/docs/attribution.md
