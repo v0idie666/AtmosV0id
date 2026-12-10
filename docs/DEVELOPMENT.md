@@ -1,4 +1,4 @@
-# AtmosV0id v0.6.2 — Development preview
+# AtmosV0id v0.6.3 — Development preview
 
 ## Run
 Open index.html via a local HTTP server (for example, python -m http.server 8080) or deploy via GitHub Pages. Internet access is required for the MapLibre CDN, OpenFreeMap tiles and Open-Meteo API. No credentials or build step are required.
@@ -53,3 +53,8 @@ Storm and cloud references: https://open-meteo.com/en/docs ; https://view.eumets
 - Experimental H SAF H63 satellite-estimated rainfall via EUMETView (msg_iodc:h63). Availability and public display licence unverified; advertised satellite frames older than two hours are hidden. No confirmed live local radar or lightning feed yet.
 - Direct link to NWU Lekwena Radar for independent checking; no redistribution integration claimed.
 Sources: https://www.rainviewer.com/api/weather-maps-api.html ; https://view.eumetsat.int/productviewer/productDetails/msg_iodc%3Ah63?v=default ; https://www.lekwenaradar.co.za/ ; https://open-meteo.com/en/docs
+
+## v0.6.3 visual composition
+- Combined startup mode enables satellite clouds, H63 satellite-estimated rain, optical lightning, observed radar, model wind and storm markers. Redundant model rain/cloud shading and radar coverage-mask shading are off by default, but remain independently selectable. The selected-location radar coverage diagnostic remains visible.
+- H63 display-only smoothing requests a 12-pixel buffered WMS tile and crops the blurred image to its original footprint; blur is bounded to 0.75–3 source-image pixels. Original provider tiles are available via the Smooth visual edges toggle, and used as a fallback if processing fails. Interpolated colours and edges are not quantitative rain-rate estimates; this does not increase meteorological resolution. Native H63 sampling follows the MSG SEVIRI grid; no new observation is inferred.
+- More subdued satellite opacity, light wind trails over imagery, fixed optical-lightning layer ordering and a collapsible diagnostics panel. JavaScript syntax and pure padding geometry tests passed; browser custom protocol, network rendering and visual quality remain unverified. Product redistribution rights must still be confirmed.
