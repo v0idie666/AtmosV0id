@@ -1,4 +1,4 @@
-# AtmosV0id v0.4.1 — Development preview
+# AtmosV0id v0.4.2 — Development preview
 
 ## Run
 Open index.html via a local HTTP server (for example, python -m http.server 8080) or deploy via GitHub Pages. Internet access is required for the MapLibre CDN, OpenFreeMap tiles and Open-Meteo API. No credentials or build step are required.
@@ -7,7 +7,7 @@ Open index.html via a local HTTP server (for example, python -m http.server 8080
 - MapLibre interactive map, initially centred on Johannesburg.
 - 35 viewport-dependent sample coordinates, retrieved from Open-Meteo in a batched request. A padded region is reused while it covers the viewport and is not too coarse for the zoom level. Map movement outside coverage temporarily hides model layers rather than extrapolating unbounded data.
 - Independent interpolated model cloud cover and precipitation-rate fields, with temperature labels rendered on the canvas. Fields remain coarse, bounded by the current viewport sample grid; the visual smoothness is not higher meteorological resolution. Current precipitation is converted from its interval total to mm/h, while forecast frames use hourly totals.
-- Canvas wind particles using inverse-distance weighted interpolation of model winds. Motion is visually accelerated, not a real-time air parcel trajectory.
+- Canvas wind pathlines using midpoint integration through inverse-distance weighted model winds. Particles retain up to 24 geographic positions and fade toward their tails, with staggered lifetimes and adjustable speed/density. Motion is visually accelerated, not a real-time air parcel trajectory. Browser animation smoothness and CPU usage still need testing.
 - Click-to-inspect model conditions, manual refresh and a 15-minute refresh interval for visible tabs. Viewport requests are debounced and limited to at most one every 30 seconds, with a local 120-grid-request daily cap and five-minute backoff after a 429. This is a development safeguard, not a guarantee of provider quota compliance.
 - Model valid time and errors displayed; previous grid data retained if a refresh fails.
 - OpenFreeMap Liberty geographic basemap; attribution provided through MapLibre.
