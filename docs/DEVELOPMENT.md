@@ -1,4 +1,4 @@
-# AtmosV0id v0.6.0 — Development preview
+# AtmosV0id v0.6.1 — Development preview
 
 ## Run
 Open index.html via a local HTTP server (for example, python -m http.server 8080) or deploy via GitHub Pages. Internet access is required for the MapLibre CDN, OpenFreeMap tiles and Open-Meteo API. No credentials or build step are required.
@@ -22,6 +22,9 @@ Open index.html via a local HTTP server (for example, python -m http.server 8080
 
 - Model thunderstorm markers use WMO weather codes 95, 96 and 99, and follow the forecast timeline; no inferred strike locations. Optional CAPE (J/kg) shading shows model instability, not a thunderstorm probability. Model grid summaries report available cloud, rain, wind, storm and CAPE samples, including rain below the display threshold.
 - Improved cloud-cover visual opacity and independent observed satellite infrared/visible controls. Experimental MTG accumulated flash area (LI AFA) overlay depicts satellite-observed optical emissions, not ground strikes. WMS capabilities are used to select the latest advertised product time when available; otherwise the default image is requested with time marked unverified. Layers report tile errors and stale advertised frame times. Observation layers are independent of the forecast timeline.
+
+- Map-level Forecast / Observations / Combined controls, per-source status, real wettest/first thunderstorm forecast selection, and clipboard diagnostics. Observation feeds remain opt-in. Darker model cloud shading is a numerical field, not actual cloud texture.
+- EUMETView WMS endpoint now uses documented OGC /ows and WMS 1.3.0 with EPSG:3857. GeoColour and Cloud Type RGB selections are optional; provider tile and metadata responses still require browser verification. GeoColour attribution includes NASA. Review EUMETSAT product-specific licence and public display rights before production use.
 
 ## Known limits
 - This is a development preview, not a verified production release. Browser and endpoint testing still required.
